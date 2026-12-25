@@ -19,8 +19,8 @@
 :root { --page: #141415; --bench: #232325; --part: #353538; --well: #0f0f0f; --edge: #66666c; --text: #f4f4f5; --muted: #b4b4ba; --accent: #f2f2f3; --ink: #141415; color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--page); color: var(--text); font: 17px/27px Rubik, sans-serif; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { margin: 0; overflow-x: clip; background: var(--page); color: var(--text); font: 17px/27px Rubik, sans-serif; }
 h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -34,16 +34,41 @@ h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; font-weight: 600; l
 header { padding: 22px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 18px; text-decoration: none; }
 .brand svg { width: 38px; height: 26px; }
-.small { padding: 8px 16px; border-radius: 8px; background: var(--part); font-size: 15px; font-weight: 500; text-decoration: none; }
-.small:hover { background: #454549; }
 
-.hero { padding: clamp(32px, 6vw, 76px) 0 clamp(40px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 32px 64px; align-items: end; }
-h1 { font-size: clamp(38px, 5.8vw, 74px); line-height: 1.02; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
-.get { display: grid; gap: 14px; justify-items: start; }
+.mute { width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 10px; background: none; color: var(--muted); }
+.mute:hover { background: var(--bench); color: var(--text); }
+.mute svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mute[aria-pressed="true"] .off, .mute[aria-pressed="false"] .on { display: none; }
+
+.hero { padding: clamp(32px, 6vw, 76px) 0 clamp(40px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px clamp(40px, 6vw, 96px); align-items: center; }
+h1 { font-size: clamp(32px, 4.1vw, 52px); line-height: 1.06; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+.get { margin-top: 22px; display: grid; gap: 16px; justify-items: start; }
+.get > p:first-child { max-width: 52ch; }
 .download { display: inline-flex; align-items: center; gap: 12px; padding: 17px 26px; border-radius: 10px; background: var(--accent); color: var(--ink); font-size: 19px; font-weight: 600; text-decoration: none; }
 .download:hover { background: #fff; }
 .download svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .note { font-size: 15px; line-height: 22px; }
+
+/* Subscribe button: a red block built from a front, a top and a side */
+@font-face { font-family: "Acia Blocks"; src: url(data:font/woff2;base64,d09GMgABAAAAAAS0AAoAAAAAIHAAAARpAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAgSYKtDCoHwE2AiQDgUwLeAAEIAVsB4RgGzYZERWbhRG+TuB0iBjp2K+gqapuqqpZYZjJt2iVMxjMnsUBV2vntzwTUbrYbK/iSQDMB/0Kg5AvAKFRkgRd4RzCYWvR0s1827/MTTYJRbYiFAojz6V6XngQGucZnNu2vx/IF/cQiTQRT0C8f7v2F3rmEbwDDLGtRCJvO6KT/U2g1KoG3GCMcbGij1jN8+nYMFbuBhFR/f7XXm3eP3sTtlGILsIwOgf0wqAAVSR2/sxs4O2WQVaZqq98j++pZBVjKl3X0inHEi/aGl06M67EkGPsy3Yrw/78On9E1f5z2Q1IUeDJPP4aALbbcv1OUSMQu6FpX6fACkOwwv2BqwHM5JHCZGtMbD38bsuCLapiZ2rveVez/q6WMO/vhVtBxtmdbyNe6EgGionmYbA4PIvN4fIFQgKAHcAXaA1YFuDwCQALAI6kqEIQC/Ng5ZSqmUsHs7TFZrRWTaaJ/dChYednuZOq2NJfCyNa9f7vjp3EPjMuERxhSWJ5JsNXI2mv2+UxCaeXhWYYv+YS83WmTXs/e9Bp2EEemS6c+8FhJHOMinqfrJExXm98R/DuFHAJdoG66HryNwyt3SikPKes3hzVzbT+YpMXwZE19JMfXrJSGJbkGDkBQS0L53sV+eaBzrIlyNS5cjXraghB+FPNkYKQwXsRMGWkrsaBrPeQKv0WsXDXL6eLo9VINwe9TiQqen1usY9SpsHUGW53ZHyI5JfO03CK9qHab2zzMbYOybkf72PAS+KrY39KD0bW4GFVPr9gjCU1Ep8yIUcVqTOrTqCxtvfK4NhLNLzuiWaVWwaxtnGqOdITo98h1Ki10EI1Y4D1m/ClajPA+/P6ManwmZ/psJEsztAQhj6FQZa+Y4/H3AxOGvMUMIIqp6UvpfqUT2bq+VPLVOIyMtE+7ayna2ikt6HeFk/LgIYf86D3iY63hfZ9KVv0jL2hfUXYrmJDyg5zUASf803AVn0kqiWmc1z2fS2Yr9ulz9RIYSTd9FjIGSlYU5Gj8ihwRPnDYtyS9gm5gapxhULqyRhVMNNXzUylNdKM8vaovCGQkH6ijtld9WHjTkE69M3euQj03v170pVsHP6DJONEiaQmtETsjGhCnT2BMAhcHZD6G9XXI5DXUto1r2AnnqxxqZz3hVTRfAiVnHr3gZNIE1u1uknDdCz9niQDfiuDsPdMQWyMu8H7/5yJr5saAPyaj/nFaVlC6YaJXWOKDoylDcL+vQGwrwqxqEHN98ZEns1lOKbJ9aDtoCWJUWZXIrTSHHefoPVYIL2YQXrsBXRr5NnpztrH69xOv1yYuP9j/18BdOa2pli9g7O5vbuxpbWng6kbBL/3HVDp2HPgyInBmYUripXmmskNEsq4kEob6zyUxmBxeAKRRKZQaXQGk8XmcHl8gVAklkhl8n6etq6EmjA4AgmAKDQGB4uL5/20FCgMjkACIArtTRoMAaDQON6mMlJNU/2nGfEiu+0DyZtQgCNx8byfSkkF06gwOBIAUeixAQ==) format("woff2"); }
+.support { --u: 8px; --letter: 48px; display: grid; justify-items: center; gap: 34px; font-family: "Acia Blocks", monospace; text-align: center; }
+.ask { font-size: 24px; line-height: 36px; text-shadow: 3px 3px 0 #3e3e3e; }
+.ask i { font-style: normal; color: #ff3b36; text-shadow: 3px 3px 0 #3f0d0c; }
+.subscribe { position: relative; display: block; width: calc(var(--u) * 45); height: calc(var(--u) * 13); perspective: 900px; text-decoration: none; color: #fff; -webkit-tap-highlight-color: transparent; }
+.subscribe:focus-visible { outline-offset: 22px; }
+.subscribe::before, .subscribe::after { content: ""; position: absolute; pointer-events: none; transition: opacity .2s, transform .2s; }
+.subscribe::before { inset: -34px -30px; border-radius: 50%; background: radial-gradient(closest-side, #ff1a12, #ff1a1200); filter: blur(14px); opacity: 0; transform: scale(1.15, 1.5); }
+.subscribe::after { left: 3%; right: 1%; bottom: -34px; height: 34px; border-radius: 50%; background: #000; filter: blur(13px); opacity: .85; }
+.block, .block > * { position: absolute; inset: 0; display: block; }
+.block { z-index: 1; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(16deg); transition: transform .2s cubic-bezier(.2, .8, .3, 1), filter .2s; }
+.block > * { background-size: 100% 100%; image-rendering: pixelated; }
+.front { background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC0AAAANCAIAAACy1HD7AAACrUlEQVR42k1VMa/zNgw8UhQcLzbwUHjL3KX/sHP/Y/csRTo5H1DbTxLZ4fKIAIYhS+SRvCNliT9+RwREYOW4vgHM1Y7W51KgcrQ+V8Pwwx3AXAqAY4xZ9XCfq8HjGOPtoopqAOD+dgTeBmk/HCIAEIGiNPvrn38NKn//dz17vyI2MwBT68/eb6r7GJvZ1Pqjtc3s2ftmto9xU11Ur4jr+gYAYPpuVwQAHDjdAWxmz+Mk5hUxiVwRuL4X1Zc7gEnk2TstASiG82At5YrgGT0J8XK/15qIaykAHq3REsCiOonsY+xjLKqb2U2VgHRkVFq+3PcxPkMQxw730/2merpvZqf7y5057WNMIjfVlzsLOt2hOomspWRlAGjA/LggGmkm2vljzNObKvc3syqilHz52F1UF9V9jLWUzYy4LItiXRFZ2en+aI24jJEBHq0RkBl8EvOZ1j6GiSg9rwg+j9YerZESFkpiTnfS/snEvVYKTNy1lLWU052E5xGJoTH1Is3key2lRyjJ4BYhGOl0P3/YJjGkncmR2+wqGrBiNtmz95SSqqV22ek3VXariegxxss9ByElJEn0ZGwWlCkyLRaQqpOJm+q9VvYcq2d4JnevNcV99r6W8mu4zaps4CQtoVkrA9BtLYVJZ+mclLUUIgLggu89IsEzobwFksVZRVGUsfnOoco1IVKU7Dg2He+YKyK5zHjJDd1JyeunZxNzEjk8FP6eT3YGYyyq91o5/SSDp6c7yWRTM4ln79zP/JgWzcgQ24ufXDMKFTeBQt9ZXx8c5tTkjFHsvKAoVjZpksFLiZOVHKylPFpbPmw4E4/WKAIA+fO3r1mlirQIAFXk8GgRS1ET+TW8RVQRExweVQSACfi/oLEJ6Eh7fh4es8rhb4a+rPSI3G8RPUDMLysA/gdilL32eg9djwAAAABJRU5ErkJggg==); transform: translateZ(calc(var(--u) * 2.5)); display: grid !important; place-items: center; font-size: var(--letter); line-height: 1; text-shadow: .125em .125em 0 #4a0807; transition: box-shadow .2s; }
+.top { background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC0AAAAFCAIAAABeh/KWAAABSklEQVR42kWSva6lMAyEvTYGRzSkpORNbr3v31PSrAQNijkh1i3mKBtFEfkbz3zhz7+/P4sOV32N2SMwLjoc/hBREimtrTYREREd/iQRIjo/1YS9BRFtcyKiq75EVFrri9A0YXycta42XfU9PzWPWlqDPtSGLoF21gqhbsJb4ADuE5Exb3M6/DHhrLrfhYjyqDCXRzXm/S551MOf7xVhqrTfZbVptQmeiMhbeEQelRcdvjkiFh2y6jYnlO9TIlp02OZkzMjhLbKqtzDh1aZtTjiw2lRaA0vYgv5+lyQCT4c/q01wD+XSGiMrGOx3Ae2s2gntd4HWVV+PQIKzVhM2YVDBLrq3yKNuc8qjegvkQbbzU8Hmqu9/TkRJhI0Zrwjs+108wiO2OcFWLwPv4JlErvomEVTqALp7/AerTR4Bf6h6+JNVz0/tXLH1C1atDZRSwSLEAAAAAElFTkSuQmCC); height: calc(var(--u) * 5); bottom: auto !important; transform: translateY(-50%) rotateX(90deg); }
+.side { background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAANCAIAAADuXjPfAAAAc0lEQVR42j2NMRLEIAACgTim0Ul977x3p9LKAlJ4FxoaduH3ujpZyZUsQCup5ExGAkBdmsmwAQy7AGgkJAAnqUbeNv7RTFayxwAEoEvDrmQjy7A/x7H5mfwKQAWGrS5t0213qWzNRhpZKvkiK9FJvue3/QBfA0B7W23eQgAAAABJRU5ErkJggg==); width: calc(var(--u) * 5); right: auto !important; transform: translateX(-50%) rotateY(-90deg); }
+.subscribe:hover::before, .subscribe:focus-visible::before { opacity: .95; }
+.subscribe:hover .block, .subscribe:focus-visible .block { transform: translateY(-6px) rotateX(-14deg) rotateY(8deg); }
+.subscribe:hover .front, .subscribe:focus-visible .front { box-shadow: 0 0 26px 4px #ff2a20, 0 0 70px 14px #ff1a12b0; filter: brightness(1.22) saturate(1.25); }
+.subscribe:active .block { transform: translateY(8px) rotateX(-8deg) rotateY(8deg) scale(.97); transition-duration: .06s; }
 
 /* A small working copy of the app */
 .demo { padding: 14px; border-radius: 16px; background: var(--bench); }
@@ -98,6 +123,7 @@ footer p + p { margin-top: 10px; }
 
 @media (max-width: 920px) {
   .hero, .install { grid-template-columns: minmax(0, 1fr); }
+  .support { padding: 8px 0 28px; }
   .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slides { grid-template-columns: 64px minmax(0, 1fr) 64px; }
   .arrow { width: 48px; height: 48px; }
@@ -105,6 +131,9 @@ footer p + p { margin-top: 10px; }
 }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 32px); }
+  .support { --u: 6px; --letter: 32px; gap: 28px; }
+  .ask { font-size: 16px; line-height: 26px; text-shadow: 2px 2px 0 #3e3e3e; }
+  .ask i { text-shadow: 2px 2px 0 #3f0d0c; }
   .feed { padding: 12px; gap: 18px 10px; }
   .feed h3 { font-size: 13px; line-height: 17px; }
   .feed p { font-size: 12px; line-height: 16px; }
@@ -121,7 +150,7 @@ footer p + p { margin-top: 10px; }
   .tray input[type="text"] { flex: none; width: 100%; }
   .facts { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .block, .subscribe::before { transition: none; } }
 </style>
 </head>
 <body>
@@ -129,16 +158,24 @@ footer p + p { margin-top: 10px; }
 <div class="wrap">
   <header>
     <a class="brand" href="#top"><svg viewBox="0 0 32 22" aria-hidden="true"><rect width="32" height="22" rx="5" fill="#f2f2f3"/><path d="M16 5.5l6 11H10z" fill="#141415"/></svg>Acia's thumbnail tester</a>
-    <a class="small" href="#install">Download</a>
+    <button class="mute" id="mute" aria-label="Sound effects" aria-pressed="true" title="Turn sounds off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
   </header>
 
   <main id="top">
     <div class="hero">
-      <h1>See your thumbnail next to everyone else's before you post</h1>
-      <div class="get">
-        <p class="muted">Search any topic and your thumbnails show up in between real YouTube videos, so you can pick the one that stands out.</p>
-        <a class="download" href="Acias-Thumbnail-Tester.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
-        <p class="note muted">Free, 10 MB, for Windows 10 and 11.<span id="other" hidden> It won't run on this device, so open this page on your PC.</span></p>
+      <div>
+        <h1>See your thumbnail next to everyone else's before you post</h1>
+        <div class="get">
+          <p class="muted">Search any topic and your thumbnails show up in between real YouTube videos, so you can pick the one that stands out.</p>
+          <a class="download" href="Acias-Thumbnail-Tester.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+          <p class="note muted">Free, 10 MB, for Windows 10 and 11.<span id="other" hidden> It won't run on this device, so open this page on your PC.</span></p>
+        </div>
+      </div>
+      <div class="support">
+        <p class="ask">I made this for free.<br>Subscribe to support me! <i aria-hidden="true">♥</i></p>
+        <a class="subscribe" href="https://www.youtube.com/@acia___w?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe to Acia___ on YouTube">
+          <span class="block"><span class="side"></span><span class="top"></span><span class="front">SUBSCRIBE</span></span>
+        </a>
       </div>
     </div>
 
@@ -230,6 +267,96 @@ for (const [id, title, channel, views, length] of VIDEOS) {
     make('p', { textContent: channel }), make('p', { textContent: views })));
 }
 
+// ---------- Sound effects, made in the browser ----------
+let audio, master, hiss, lastHover = 0;
+let soundOn = true;
+try { soundOn = localStorage.getItem('sound') !== 'off'; } catch {}
+
+function wake() { // browsers only allow sound after the first click or key press
+  if (!soundOn) return;
+  if (!audio) {
+    audio = new AudioContext();
+    master = audio.createGain();
+    master.gain.value = 0.5;
+    master.connect(audio.destination);
+    hiss = audio.createBuffer(1, audio.sampleRate * 0.3, audio.sampleRate);
+    const data = hiss.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  }
+  if (audio.state === 'suspended') audio.resume();
+}
+function fade(volume, start, length) {
+  const gain = audio.createGain();
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(volume, start + 0.006);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + length);
+  gain.connect(master);
+  return gain;
+}
+function tone(from, to, length, volume, wait = 0, type = 'triangle') {
+  const start = audio.currentTime + 0.005 + wait, wave = audio.createOscillator();
+  wave.type = type;
+  wave.frequency.setValueAtTime(from, start);
+  wave.frequency.exponentialRampToValueAtTime(to, start + length);
+  wave.connect(fade(volume, start, length));
+  wave.start(start);
+  wave.stop(start + length + 0.02);
+}
+function brush(from, to, length, volume) {
+  const start = audio.currentTime + 0.005, source = audio.createBufferSource(), filter = audio.createBiquadFilter();
+  source.buffer = hiss;
+  filter.type = 'bandpass';
+  filter.Q.value = 1.4;
+  filter.frequency.setValueAtTime(from, start);
+  filter.frequency.exponentialRampToValueAtTime(to, start + length);
+  source.connect(filter).connect(fade(volume, start, length));
+  source.start(start, 0, length);
+}
+const NOTES = [392, 440, 523, 587, 659, 784, 880, 1047];
+const SOUNDS = {
+  tick: () => tone(1250, 950, 0.05, 0.2),
+  note: i => tone(NOTES[i % 8], NOTES[i % 8], 0.18, 0.22),
+  glow: () => { tone(130, 262, 0.3, 0.32); tone(262, 523, 0.3, 0.12, 0.04); },
+  click: () => { tone(420, 170, 0.07, 0.5); brush(2600, 900, 0.035, 0.35); },
+  pop: () => tone(260, 780, 0.09, 0.45, 0, 'sine'),
+  done: () => [659, 988, 1319].forEach((n, i) => tone(n, n, 0.2, 0.22, i * 0.07)),
+  back: () => { brush(2400, 700, 0.14, 0.5); tone(520, 390, 0.09, 0.2); },
+  next: () => { brush(700, 2400, 0.14, 0.5); tone(390, 520, 0.09, 0.2); },
+  download: () => [784, 587, 392, 523].forEach((n, i) => tone(n, n, i === 3 ? 0.3 : 0.12, 0.3, i * 0.085)),
+  levelup: () => [523, 659, 784, 1047, 1319].forEach((n, i) => { tone(n, n, i === 4 ? 0.5 : 0.2, 0.3, i * 0.075); tone(n * 2, n * 2, 0.15, 0.07, i * 0.075, 'sine'); }),
+};
+function play(name, detail) {
+  if (soundOn && audio) SOUNDS[name](detail);
+}
+const HEARD = '.subscribe, .download, .add, .arrow, .mute, .brand, .feed article, #title';
+document.addEventListener('pointerover', event => {
+  if (event.pointerType !== 'mouse' || audio?.state !== 'running') return;
+  const target = event.target.closest(HEARD);
+  if (!target || target.contains(event.relatedTarget) || event.timeStamp - lastHover < 45) return;
+  lastHover = event.timeStamp;
+  if (target.matches('.subscribe')) play('glow');
+  else if (target.matches('article')) play('note', [...target.parentNode.children].indexOf(target));
+  else play('tick');
+});
+for (const type of ['pointerdown', 'keydown', 'click']) document.addEventListener(type, wake, true);
+document.addEventListener('click', event => {
+  const target = event.target.closest(HEARD);
+  if (!target || target.matches('.arrow, .mute')) return;
+  play(target.matches('.subscribe') ? 'levelup' : target.matches('.download') ? 'download' : target.matches('.add') ? 'pop' : 'click');
+});
+function drawMute() {
+  $('mute').ariaPressed = String(soundOn);
+  $('mute').title = soundOn ? 'Turn sounds off' : 'Turn sounds on';
+}
+$('mute').addEventListener('click', () => {
+  soundOn = !soundOn;
+  try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch {}
+  drawMute();
+  wake();
+  play('pop');
+});
+drawMute();
+
 let own;
 function useOwn() {
   if (own) return own;
@@ -249,6 +376,7 @@ $('file').addEventListener('change', event => {
   pic.replaceChildren(make('img', { src: picture, alt: 'Your thumbnail' }));
   $('add').lastChild.textContent = 'Try another one';
   event.target.value = '';
+  play('done');
 });
 $('title').addEventListener('input', event => { useOwn().title.textContent = event.target.value.trim() || 'Your video title'; });
 
@@ -263,17 +391,21 @@ function show(i) {
   $('caption').textContent = caption;
   $('count').textContent = `${at + 1} of ${SLIDES.length}`;
 }
-$('back').addEventListener('click', () => show(at - 1));
-$('next').addEventListener('click', () => show(at + 1));
+function turn(step) {
+  show(at + step);
+  play(step < 0 ? 'back' : 'next');
+}
+$('back').addEventListener('click', () => turn(-1));
+$('next').addEventListener('click', () => turn(1));
 $('slides').addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft') show(at - 1);
-  if (event.key === 'ArrowRight') show(at + 1);
+  if (event.key === 'ArrowLeft') turn(-1);
+  if (event.key === 'ArrowRight') turn(1);
 });
 let touch;
 $('shot').addEventListener('touchstart', event => { touch = event.changedTouches[0].clientX; }, { passive: true });
 $('shot').addEventListener('touchend', event => {
   const moved = event.changedTouches[0].clientX - touch;
-  if (Math.abs(moved) > 40) show(at + (moved < 0 ? 1 : -1));
+  if (Math.abs(moved) > 40) turn(moved < 0 ? 1 : -1);
 });
 show(0);
 addEventListener('load', () => { for (const [file] of SLIDES) new Image().src = `pics/${file}.webp`; });
