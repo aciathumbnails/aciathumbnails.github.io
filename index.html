@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acia's thumbnail tester: see your YouTube thumbnail before you post</title>
+<meta name="description" content="A free Windows app that shows your YouTube thumbnails in between real videos on any topic, so you can pick the one that stands out.">
+<meta property="og:title" content="Acia's thumbnail tester">
+<meta property="og:description" content="See your thumbnail next to everyone else's before you post. Free for Windows.">
+<meta property="og:image" content="https://aciathumbnails.github.io/img/app-home.webp">
+<meta property="og:url" content="https://aciathumbnails.github.io/">
+<meta name="theme-color" content="#141415">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Roboto:wght@400;500&display=swap">
+<style>
+:root { --page: #141415; --bench: #232325; --part: #353538; --well: #0f0f0f; --edge: #66666c; --text: #f4f4f5; --muted: #b4b4ba; --accent: #f2f2f3; --ink: #141415; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--page); color: var(--text); font: 17px/27px Rubik, sans-serif; }
+h1, h2, h3, p, ol, dl, dd { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.wrap { width: min(1240px, 100% - 48px); margin: 0 auto; }
+h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; }
+.muted { color: var(--muted); }
+
+header { padding: 22px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 18px; text-decoration: none; }
+.brand svg { width: 38px; height: 26px; }
+.small { padding: 8px 16px; border-radius: 8px; background: var(--part); font-size: 15px; font-weight: 500; text-decoration: none; }
+.small:hover { background: #454549; }
+
+.hero { padding: clamp(32px, 6vw, 76px) 0 clamp(40px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 32px 64px; align-items: end; }
+h1 { font-size: clamp(38px, 5.8vw, 74px); line-height: 1.02; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+.get { display: grid; gap: 14px; justify-items: start; }
+.download { display: inline-flex; align-items: center; gap: 12px; padding: 17px 26px; border-radius: 10px; background: var(--accent); color: var(--ink); font-size: 19px; font-weight: 600; text-decoration: none; }
+.download:hover { background: #fff; }
+.download svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.note { font-size: 15px; line-height: 22px; }
+
+/* A small working copy of the app */
+.demo { padding: 14px; border-radius: 16px; background: var(--bench); }
+.demo-head { padding: 6px 8px 16px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; justify-content: space-between; }
+.demo-head h2 { font-size: 20px; letter-spacing: -.01em; }
+.feed { padding: 20px; border-radius: 12px; background: var(--well); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 16px; font-family: Roboto, Arial, sans-serif; }
+.pic { position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #272727; }
+.pic img { width: 100%; height: 100%; object-fit: cover; }
+.pic span { position: absolute; right: 7px; bottom: 7px; padding: 0 5px; border-radius: 4px; background: #000c; font-size: 12px; line-height: 19px; font-weight: 500; }
+.feed h3 { margin-top: 10px; font-size: 15px; line-height: 20px; font-weight: 500; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.feed p { margin-top: 3px; font-size: 13px; line-height: 18px; color: #aaa; }
+.tray { padding: 14px 0 0; display: flex; gap: 12px; }
+.add { flex: none; padding: 0 24px; height: 58px; display: flex; align-items: center; gap: 12px; border-radius: 10px; background: var(--accent); color: var(--ink); font-weight: 600; }
+.add:hover { background: #fff; }
+.add svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; }
+.tray input[type="text"] { flex: 1; min-width: 0; height: 58px; padding: 0 18px; border: 1.5px solid var(--edge); border-radius: 10px; background: var(--ink); font-weight: 500; }
+.tray input::placeholder { color: var(--muted); opacity: 1; }
+
+section { padding: clamp(64px, 9vw, 116px) 0 0; }
+.views { margin-top: 28px; display: grid; grid-template-columns: 210px minmax(0, 1fr); }
+.tabs { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; }
+.tabs button { padding: 13px 18px; border-radius: 10px 0 0 10px; background: none; text-align: left; font-weight: 500; color: var(--muted); }
+.tabs button:hover { background: var(--bench); color: var(--text); }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--ink); }
+.view { padding: 10px; border-radius: 14px; background: var(--accent); color: var(--ink); }
+.view img { width: 100%; aspect-ratio: 1680/1032; border-radius: 8px; }
+.view p { padding: 12px 8px 4px; font-weight: 500; }
+
+.facts { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 48px; }
+.facts dt { font-weight: 600; font-size: 19px; margin-bottom: 6px; }
+.facts dd { color: var(--muted); }
+
+.install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px 64px; align-items: start; }
+.install .download { margin-top: 26px; }
+ol { list-style: none; counter-reset: step; display: grid; gap: 26px; }
+ol li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; }
+ol li::before { content: counter(step); font-size: 28px; line-height: 30px; font-weight: 700; }
+ol h3 { font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+ol p { color: var(--muted); max-width: 60ch; }
+
+footer { margin-top: clamp(64px, 9vw, 116px); padding: 28px 0 44px; background: var(--bench); font-size: 15px; line-height: 23px; color: var(--muted); }
+footer p { max-width: 85ch; }
+
+@media (max-width: 920px) {
+  .hero, .install { grid-template-columns: minmax(0, 1fr); }
+  .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .views { grid-template-columns: minmax(0, 1fr); }
+  .tabs { flex-direction: row; overflow-x: auto; padding: 0 10px; }
+  .tabs button { flex: none; border-radius: 10px 10px 0 0; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 32px); }
+  .feed { padding: 12px; gap: 18px 10px; }
+  .feed h3 { font-size: 13px; line-height: 17px; }
+  .feed p { font-size: 12px; line-height: 16px; }
+  .tray { flex-direction: column; }
+  .add { justify-content: center; }
+  .tray input[type="text"] { flex: none; width: 100%; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <a class="brand" href="#top"><svg viewBox="0 0 32 22" aria-hidden="true"><rect width="32" height="22" rx="5" fill="#f2f2f3"/><path d="M16 5.5l6 11H10z" fill="#141415"/></svg>Acia's thumbnail tester</a>
+    <a class="small" href="#install">Download</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <h1>See your thumbnail next to everyone else's before you post</h1>
+      <div class="get">
+        <p class="muted">Search any topic and your thumbnails show up in between real YouTube videos, so you can pick the one that stands out.</p>
+        <a class="download" href="Acias-Thumbnail-Tester.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+        <p class="note muted">Free, 10 MB, for Windows 10 and 11.<span id="other" hidden> It won't run on this device, so open this page on your PC.</span></p>
+      </div>
+    </div>
+
+    <div class="demo">
+      <div class="demo-head">
+        <h2>Try it here with your own thumbnail</h2>
+        <p class="note muted">Your picture stays in your browser. The other videos are made up.</p>
+      </div>
+      <div class="feed" id="feed"></div>
+      <div class="tray">
+        <button class="add" id="add"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your thumbnail</button>
+        <input type="text" id="title" maxlength="100" placeholder="Type your video title" aria-label="Your video title" dir="auto">
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+    </div>
+
+    <section>
+      <h2>Check it everywhere people will see it</h2>
+      <div class="views">
+        <div class="tabs" role="tablist" aria-label="App views">
+          <button role="tab" data-view="home">Home page</button>
+          <button role="tab" data-view="results">Search results</button>
+          <button role="tab" data-view="suggested">Suggested videos</button>
+          <button role="tab" data-view="phone">Phone</button>
+          <button role="tab" data-view="sizes">Side by side</button>
+        </div>
+        <div class="view" id="view" role="tabpanel"><img id="shot" alt=""><p id="caption"></p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>What else it does</h2>
+      <dl class="facts">
+        <div><dt>Tests several at once</dt><dd>Add as many versions as you like, then drag or shuffle them around the page.</dd></div>
+        <div><dt>Finds similar thumbnails</dt><dd>Puts the videos with the closest colors and layout first, so you can see if yours blends in.</dd></div>
+        <div><dt>Shows outliers</dt><dd>Marks the videos that got far more views than their channel usually does.</dd></div>
+        <div><dt>Looks like your channel</dt><dd>Set your channel name, picture, video title, views and length.</dd></div>
+        <div><dt>Keeps your work</dt><dd>Your thumbnails and settings are still there the next time you open it.</dd></div>
+        <div><dt>Stays on your PC</dt><dd>Your thumbnails are never uploaded, and you don't need an account.</dd></div>
+      </dl>
+    </section>
+
+    <section class="install" id="install">
+      <div>
+        <h2>Get it running</h2>
+        <a class="download" href="Acias-Thumbnail-Tester.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+      </div>
+      <ol>
+        <li><div><h3>Download the app</h3><p>It's one file. If your browser asks, choose to keep it.</p></div></li>
+        <li><div><h3>Open it</h3><p>Double-click the file. There's nothing to install, but you need to be online to search.</p></div></li>
+        <li><div><h3>If Windows shows a warning</h3><p>You may see "Windows protected your PC", because this is a new app without a paid signing certificate. If you're happy to run it, click More info, then Run anyway.</p></div></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<footer><div class="wrap"><p>Acia's thumbnail tester is not made or endorsed by YouTube or Google. The app shows public YouTube search results, and those videos and thumbnails belong to the people who made them. Your searches go to YouTube.</p></div></footer>
+
+<script>
+const VIDEOS = [
+  ['days', 'I Survived 100 Days on One Block', 'Pixel Porter', '1.2M views • 4 days ago', '31:12'],
+  ['mine', 'Your video title', 'Your channel', '12K views • 1 hour ago', '14:57'],
+  ['house', '$1 House vs $1,000 House', 'Brick & Budget', '845K views • 1 week ago', '18:40'],
+  ['planet', 'The Planet Nobody Can Explain', 'Orbit Notes', '2.3M views • 2 months ago', '14:05'],
+  ['cake', 'Three Layers, Zero Baking Skills', 'Sunday Batter', '96K views • 3 days ago', '9:27'],
+  ['growth', 'How I Grew From 0 to 100K', 'Studio Marlow', '310K views • 5 months ago', '12:58'],
+  ['road', '4,000 Miles in a Car With No AC', 'Long Way Home', '578K views • 2 weeks ago', '26:33'],
+  ['chess', 'One Move Changed Everything', 'Quiet Rook', '142K views • 6 days ago', '11:49'],
+];
+const VIEWS = {
+  home: 'The home page, where most people will scroll past it.',
+  results: 'Search results, with the title and description beside it.',
+  suggested: 'Suggested videos, where it gets small.',
+  phone: 'A phone, where it fills the screen.',
+  sizes: 'All your versions together, at the sizes viewers see.',
+};
+const $ = id => document.getElementById(id);
+const make = (tag, text) => Object.assign(document.createElement(tag), text === undefined ? {} : { textContent: text });
+
+let mineImage, mineTitle;
+for (const [name, title, channel, stats, length] of VIDEOS) {
+  const card = make('article'), pic = make('div'), image = make('img'), heading = make('h3', title);
+  pic.className = 'pic';
+  image.src = `img/${name}.jpg`;
+  image.alt = '';
+  heading.dir = 'auto';
+  pic.append(image, make('span', length));
+  card.append(pic, heading, make('p', channel), make('p', stats));
+  $('feed').append(card);
+  if (name === 'mine') { mineImage = image; mineTitle = heading; }
+}
+$('add').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', event => {
+  const [file] = event.target.files;
+  if (!file) return;
+  if (mineImage.src.startsWith('blob:')) URL.revokeObjectURL(mineImage.src);
+  mineImage.src = URL.createObjectURL(file);
+  $('add').lastChild.textContent = 'Try another one';
+});
+$('title').addEventListener('input', event => { mineTitle.textContent = event.target.value.trim() || 'Your video title'; });
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function show(tab) {
+  for (const other of tabs) { other.ariaSelected = String(other === tab); other.tabIndex = other === tab ? 0 : -1; }
+  const { view } = tab.dataset;
+  $('shot').src = `img/app-${view}.webp`;
+  $('shot').alt = `The app showing a thumbnail in the ${tab.textContent.toLowerCase()} view`;
+  $('caption').textContent = VIEWS[view];
+}
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => show(tab));
+  tab.addEventListener('keydown', event => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    show(next);
+    next.focus();
+  });
+});
+show(tabs[0]);
+$('other').hidden = /Windows/.test(navigator.userAgent);
+</script>
+</body>
+</html>
