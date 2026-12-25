@@ -268,7 +268,7 @@ for (const [id, title, channel, views, length] of VIDEOS) {
 }
 
 // ---------- Sound effects, made in the browser ----------
-let audio, master, hiss, lastHover = 0;
+let audio, master, hiss;
 let soundOn = true;
 try { soundOn = localStorage.getItem('sound') !== 'off'; } catch {}
 
@@ -312,11 +312,7 @@ function brush(from, to, length, volume) {
   source.connect(filter).connect(fade(volume, start, length));
   source.start(start, 0, length);
 }
-const NOTES = [392, 440, 523, 587, 659, 784, 880, 1047];
 const SOUNDS = {
-  tick: () => tone(1250, 950, 0.05, 0.2),
-  note: i => tone(NOTES[i % 8], NOTES[i % 8], 0.18, 0.22),
-  glow: () => { tone(130, 262, 0.3, 0.32); tone(262, 523, 0.3, 0.12, 0.04); },
   click: () => { tone(420, 170, 0.07, 0.5); brush(2600, 900, 0.035, 0.35); },
   pop: () => tone(260, 780, 0.09, 0.45, 0, 'sine'),
   done: () => [659, 988, 1319].forEach((n, i) => tone(n, n, 0.2, 0.22, i * 0.07)),
@@ -325,23 +321,14 @@ const SOUNDS = {
   download: () => [784, 587, 392, 523].forEach((n, i) => tone(n, n, i === 3 ? 0.3 : 0.12, 0.3, i * 0.085)),
   levelup: () => [523, 659, 784, 1047, 1319].forEach((n, i) => { tone(n, n, i === 4 ? 0.5 : 0.2, 0.3, i * 0.075); tone(n * 2, n * 2, 0.15, 0.07, i * 0.075, 'sine'); }),
 };
-function play(name, detail) {
-  if (soundOn && audio) SOUNDS[name](detail);
+function play(name) {
+  if (soundOn && audio) SOUNDS[name]();
 }
-const HEARD = '.subscribe, .download, .add, .arrow, .mute, .brand, .feed article, #title';
-document.addEventListener('pointerover', event => {
-  if (event.pointerType !== 'mouse' || audio?.state !== 'running') return;
-  const target = event.target.closest(HEARD);
-  if (!target || target.contains(event.relatedTarget) || event.timeStamp - lastHover < 45) return;
-  lastHover = event.timeStamp;
-  if (target.matches('.subscribe')) play('glow');
-  else if (target.matches('article')) play('note', [...target.parentNode.children].indexOf(target));
-  else play('tick');
-});
+const HEARD = '.subscribe, .download, .add, .brand, .feed article, #title';
 for (const type of ['pointerdown', 'keydown', 'click']) document.addEventListener(type, wake, true);
 document.addEventListener('click', event => {
   const target = event.target.closest(HEARD);
-  if (!target || target.matches('.arrow, .mute')) return;
+  if (!target) return;
   play(target.matches('.subscribe') ? 'levelup' : target.matches('.download') ? 'download' : target.matches('.add') ? 'pop' : 'click');
 });
 function drawMute() {
