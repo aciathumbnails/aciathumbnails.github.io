@@ -8,6 +8,7 @@ const WEB = window.WEB || null; // Set only on the website; the Windows app has 
 // ---------- Icons ----------
 const ICONS = {
   down: 'M6 10l6 6 6-6',
+  clock: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.5l3 2',
   up: 'M6 14l6-6 6 6',
   list: 'M3 5h7v5H3zM3 14h7v5H3zM14 6h7M14 9h4M14 15h7M14 18h4',
   sizes: 'M3 5h18v14H3zM3 12h10v7M13 12v7',
@@ -67,6 +68,7 @@ let settings = { ...START };
 let channel = { name: '', avatar: '' };
 let mine = [];          // { id, src, title, views, age, length, slot, on }
 let selected = null;    // id of the thumbnail being edited
+let recents = [];       // topics searched before, newest first
 let results = [];
 let nextToken = '';
 let status = 'loading'; // loading | ready | error
@@ -104,7 +106,7 @@ async function saveNow() {
   try {
     // "strict" waits until it is really on the disk, so a sudden shutdown can't lose it.
     const tx = (await db).transaction('kv', 'readwrite', { durability: 'strict' });
-    tx.objectStore('kv').put({ settings, channel, mine, selected }, 'state');
+    tx.objectStore('kv').put({ settings, channel, mine, selected, recents }, 'state');
     tx.onerror = tx.onabort = () => toast("Your browser is out of space, so new changes won't be kept after you close this page.");
   } catch { /* Private window: everything still works, it just isn't kept. */ }
 }
@@ -289,7 +291,7 @@ function renderMain() {
   }
 
   if (view === 'size') return $('main').replaceChildren(sizeView());
-  if (status === 'error') return $('main').replaceChildren(message(errorText, 'Try again', () => search(settings.query)));
+  if (status === 'error') return $('main').replaceChildren(message(errorText, 'Try again', () => search(settings.query)), recentChips());
 
   if (cardsFor !== `${mode}|${outliers}`) {
     cards = new Map();
@@ -349,6 +351,34 @@ function sizeView() {
 }
 
 // ---------- Searching ----------
+const same = (a, b) => a.toLowerCase() === b.toLowerCase();
+function remember(query) {
+  recents = [query, ...recents.filter(topic => !same(topic, query))].slice(0, 9);
+}
+/** Everything searched before, apart from what is showing now. */
+const earlier = () => recents.filter(topic => !same(topic, settings.query)).slice(0, 8);
+
+/** The list under the search bar. */
+function showRecents(open) {
+  const list = open ? earlier() : [];
+  $('recents').hidden = !list.length;
+  $('recents').replaceChildren(el('h2', { textContent: 'Recent searches' }), ...list.map(topic => el('div', {},
+    el('button', { type: 'button', className: 'again', onclick: () => { showRecents(false); search(topic); } }, icon('clock'), el('span', { textContent: topic, dir: 'auto' })),
+    el('button', { type: 'button', className: 'forget', ariaLabel: `Remove ${topic}`, title: 'Remove', onclick: () => {
+      recents = recents.filter(other => other !== topic);
+      save();
+      showRecents(true);
+      $('query').focus();
+    } }, icon('close')))));
+}
+
+/** Shown when a search fails, so there is always something to go back to. */
+function recentChips() {
+  const list = earlier();
+  return list.length ? el('div', { className: 'chips' }, el('p', { textContent: 'Go back to a recent search' }),
+    ...list.map(topic => el('button', { textContent: topic, dir: 'auto', onclick: () => search(topic) }))) : '';
+}
+
 async function search(query) {
   query = query.trim();
   if (!query) return $('query').focus();
@@ -371,6 +401,8 @@ async function search(query) {
     if (run !== searchRun) return;
     addResults(data);
     status = 'ready';
+    remember(query);
+    save();
   } catch (error) {
     if (run !== searchRun) return;
     status = 'error';
@@ -678,7 +710,13 @@ $('outliers').addEventListener('click', () => {
 similar.addEventListener('click', findSimilar);
 $('trayToggle').addEventListener('click', () => toggleTray(!document.body.classList.contains('tray-closed')));
 $('tiles').addEventListener('wheel', event => { if (!event.deltaX) $('tiles').scrollLeft += event.deltaY; }, { passive: true });
-$('searchForm').addEventListener('submit', event => { event.preventDefault(); search($('query').value); });
+$('searchForm').addEventListener('submit', event => { event.preventDefault(); showRecents(false); search($('query').value); });
+for (const type of ['focus', 'click']) $('query').addEventListener(type, () => { if ($('recents').hidden) showRecents(true); });
+$('searchForm').addEventListener('focusout', event => { if (!$('searchForm').contains(event.relatedTarget)) showRecents(false); });
+$('searchForm').addEventListener('keydown', event => { if (event.key === 'Escape') showRecents(false); });
+// Keeps the search bar focused while the list is pressed, so the list doesn't close first.
+$('recents').addEventListener('pointerdown', event => event.preventDefault());
+$('recents').addEventListener('mousedown', event => event.preventDefault());
 
 $('add').addEventListener('click', () => $('files').click());
 $('files').addEventListener('change', async event => {
@@ -747,10 +785,11 @@ if (Speech) {
     const saved = await load();
     if (saved) {
       settings = { ...START, ...saved.settings };
-      ({ channel, mine, selected } = saved);
+      ({ channel, mine, selected, recents = [] } = saved);
     }
   } catch { /* Nothing saved, or saving is blocked: start fresh. */ }
   toggleTray(false);
+  WEB?.point();
   const { view } = settings;
   const first = search(settings.query);
   if (view === 'size') change({ view });

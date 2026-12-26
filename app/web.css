@@ -22,3 +22,12 @@
   .tab { height: 46px; gap: 2px; }
   .option { height: 42px; }
 }
+
+/* Pixel arrows that show where to start, then fade away. */
+.point { --bob: 6px; position: fixed; z-index: 45; width: 65px; height: 65px; pointer-events: none; animation: point-fade 2.2s linear forwards, point-bob .5s steps(1) 4; }
+.point.down { --bob: -6px; scale: 1 -1; }
+.point svg { display: block; width: 100%; height: 100%; shape-rendering: crispEdges; }
+@keyframes point-fade { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes point-bob { 0% { translate: 0 var(--bob); } 50% { translate: 0; } }
+@media (max-width: 560px) { .point { width: 39px; height: 39px; } }
+@media (prefers-reduced-motion: reduce) { .point { animation: point-fade 2.2s linear forwards; } }
