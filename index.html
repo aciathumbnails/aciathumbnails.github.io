@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acia's thumbnail tester: see your YouTube thumbnail before you post</title>
-<meta name="description" content="A free Windows app that shows your YouTube thumbnails in between real videos on any topic, so you can pick the one that stands out.">
+<meta name="description" content="A free tool that shows your YouTube thumbnails in between real videos on any topic, so you can pick the one that stands out.">
 <meta property="og:title" content="Acia's thumbnail tester">
-<meta property="og:description" content="See your thumbnail next to everyone else's before you post. Free for Windows.">
+<meta property="og:description" content="See your thumbnail next to everyone else's before you post. Free, in your browser.">
 <meta property="og:image" content="https://aciathumbnails.github.io/pics/home.webp">
 <meta property="og:url" content="https://aciathumbnails.github.io/">
 <meta name="theme-color" content="#141415">
@@ -44,9 +44,9 @@ header { padding: 22px 0; display: flex; align-items: center; justify-content: s
 h1 { font-size: clamp(32px, 4.1vw, 52px); line-height: 1.06; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
 .get { margin-top: 22px; display: grid; gap: 16px; justify-items: start; }
 .get > p:first-child { max-width: 52ch; }
-.download { display: inline-flex; align-items: center; gap: 12px; padding: 17px 26px; border-radius: 10px; background: var(--accent); color: var(--ink); font-size: 19px; font-weight: 600; text-decoration: none; }
-.download:hover { background: #fff; }
-.download svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.open { display: inline-flex; align-items: center; gap: 12px; padding: 17px 26px; border-radius: 10px; background: var(--accent); color: var(--ink); font-size: 19px; font-weight: 600; text-decoration: none; }
+.open:hover { background: #fff; }
+.open svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .note { font-size: 15px; line-height: 22px; }
 
 /* Subscribe button: a red block built from a front, a top and a side */
@@ -109,20 +109,12 @@ section { padding: clamp(64px, 9vw, 116px) 0 0; }
 .facts dt { font-weight: 600; font-size: 19px; margin-bottom: 6px; }
 .facts dd { color: var(--muted); }
 
-.install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 32px 64px; align-items: start; }
-.install .download { margin-top: 26px; }
-ol { list-style: none; counter-reset: step; display: grid; gap: 26px; }
-ol li { counter-increment: step; display: grid; grid-template-columns: 44px 1fr; }
-ol li::before { content: counter(step); font-size: 28px; line-height: 30px; font-weight: 700; }
-ol h3 { font-size: 19px; font-weight: 600; margin-bottom: 4px; }
-ol p { color: var(--muted); max-width: 60ch; }
-
 footer { margin-top: clamp(64px, 9vw, 116px); padding: 28px 0 44px; background: var(--bench); font-size: 15px; line-height: 23px; color: var(--muted); }
 footer p { max-width: 85ch; }
 footer p + p { margin-top: 10px; }
 
 @media (max-width: 920px) {
-  .hero, .install { grid-template-columns: minmax(0, 1fr); }
+  .hero { grid-template-columns: minmax(0, 1fr); }
   .support { padding: 8px 0 28px; }
   .feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slides { grid-template-columns: 64px minmax(0, 1fr) 64px; }
@@ -167,8 +159,8 @@ footer p + p { margin-top: 10px; }
         <h1>See your thumbnail next to everyone else's before you post</h1>
         <div class="get">
           <p class="muted">Search any topic and your thumbnails show up in between real YouTube videos, so you can pick the one that stands out.</p>
-          <a class="download" href="Acias-Thumbnail-Tester.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
-          <p class="note muted">Free, 10 MB, for Windows 10 and 11.<span id="other" hidden> It won't run on this device, so open this page on your PC.</span></p>
+          <a class="open" href="app/" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>Open</a>
+          <p class="note muted">Free, and there's nothing to install.</p>
         </div>
       </div>
       <div class="support">
@@ -194,7 +186,7 @@ footer p + p { margin-top: 10px; }
 
     <section>
       <h2>Check it everywhere people will see it</h2>
-      <div class="slides" id="slides" role="group" aria-roledescription="slideshow" aria-label="Pictures of the app">
+      <div class="slides" id="slides" role="group" aria-roledescription="slideshow" aria-label="Pictures of the tester">
         <button class="arrow" id="back" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <figure>
           <img id="shot" src="pics/home.webp" alt="" draggable="false">
@@ -209,28 +201,17 @@ footer p + p { margin-top: 10px; }
       <dl class="facts">
         <div><dt>Tests several at once</dt><dd>Add as many versions as you like, then drag or shuffle them around the page.</dd></div>
         <div><dt>Finds similar thumbnails</dt><dd>Puts the videos with the closest colors and layout first, so you can see if yours blends in.</dd></div>
-        <div><dt>Shows outliers</dt><dd>Marks the videos that got far more views than their channel usually does.</dd></div>
+        <div><dt>Works on any device</dt><dd>Open it on a computer or a phone. There's nothing to download.</dd></div>
         <div><dt>Looks like your channel</dt><dd>Set your channel name, picture, video title, views and length.</dd></div>
-        <div><dt>Keeps your work</dt><dd>Your thumbnails and settings are still there the next time you open it.</dd></div>
-        <div><dt>Stays on your PC</dt><dd>Your thumbnails are never uploaded, and you don't need an account.</dd></div>
+        <div><dt>Keeps your work</dt><dd>Your thumbnails and settings are still there the next time you open it on the same device.</dd></div>
+        <div><dt>Stays on your device</dt><dd>Your thumbnails are never uploaded, and you don't need an account.</dd></div>
       </dl>
     </section>
 
-    <section class="install" id="install">
-      <div>
-        <h2>Get it running</h2>
-        <a class="download" href="Acias-Thumbnail-Tester.exe" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
-      </div>
-      <ol>
-        <li><div><h3>Download the app</h3><p>It's one file. If your browser asks, choose to keep it.</p></div></li>
-        <li><div><h3>Open it</h3><p>Double-click the file. There's nothing to install, but you need to be online to search.</p></div></li>
-        <li><div><h3>If Windows shows a warning</h3><p>You may see "Windows protected your PC", because this is a new app without a paid signing certificate. If you're happy to run it, click More info, then Run anyway.</p></div></li>
-      </ol>
-    </section>
   </main>
 </div>
 
-<footer><div class="wrap"><p>Acia's thumbnail tester is not made or endorsed by YouTube or Google. The app shows public YouTube search results, and your searches go to YouTube.</p><p>The Minecraft videos on this page are real. They belong to the channels named, which have no connection to this app. View counts are from December 2026.</p></div></footer>
+<footer><div class="wrap"><p>Acia's thumbnail tester is not made or endorsed by YouTube or Google. It shows public YouTube search results, and your searches go to YouTube. <a href="privacy.html">Privacy and terms</a></p><p>The Minecraft videos on this page are real. They belong to the channels named, which have no connection to this app. View counts are from December 2026.</p></div></footer>
 
 <script>
 const VIDEOS = [
@@ -318,18 +299,18 @@ const SOUNDS = {
   done: () => [659, 988, 1319].forEach((n, i) => tone(n, n, 0.2, 0.22, i * 0.07)),
   back: () => { brush(2400, 700, 0.14, 0.5); tone(520, 390, 0.09, 0.2); },
   next: () => { brush(700, 2400, 0.14, 0.5); tone(390, 520, 0.09, 0.2); },
-  download: () => [784, 587, 392, 523].forEach((n, i) => tone(n, n, i === 3 ? 0.3 : 0.12, 0.3, i * 0.085)),
+  open: () => [392, 523, 587, 784].forEach((n, i) => tone(n, n, i === 3 ? 0.3 : 0.12, 0.3, i * 0.085)),
   levelup: () => [523, 659, 784, 1047, 1319].forEach((n, i) => { tone(n, n, i === 4 ? 0.5 : 0.2, 0.3, i * 0.075); tone(n * 2, n * 2, 0.15, 0.07, i * 0.075, 'sine'); }),
 };
 function play(name) {
   if (soundOn && audio) SOUNDS[name]();
 }
-const HEARD = '.subscribe, .download, .add, .brand, .feed article, #title';
+const HEARD = '.subscribe, .open, .add, .brand, .feed article, #title';
 for (const type of ['pointerdown', 'keydown', 'click']) document.addEventListener(type, wake, true);
 document.addEventListener('click', event => {
   const target = event.target.closest(HEARD);
   if (!target) return;
-  play(target.matches('.subscribe') ? 'levelup' : target.matches('.download') ? 'download' : target.matches('.add') ? 'pop' : 'click');
+  play(target.matches('.subscribe') ? 'levelup' : target.matches('.open') ? 'open' : target.matches('.add') ? 'pop' : 'click');
 });
 function drawMute() {
   $('mute').ariaPressed = String(soundOn);
@@ -372,7 +353,7 @@ function show(i) {
   at = (i + SLIDES.length) % SLIDES.length;
   const [file, name, caption, focus] = SLIDES[at];
   $('shot').src = `pics/${file}.webp`;
-  $('shot').alt = `The app showing real Minecraft videos: ${name}`;
+  $('shot').alt = `The tester showing real Minecraft videos: ${name}`;
   $('shot').style.setProperty('--focus', focus);
   $('name').textContent = name;
   $('caption').textContent = caption;
@@ -396,7 +377,6 @@ $('shot').addEventListener('touchend', event => {
 });
 show(0);
 addEventListener('load', () => { for (const [file] of SLIDES) new Image().src = `pics/${file}.webp`; });
-$('other').hidden = /Windows/.test(navigator.userAgent);
 </script>
 </body>
 </html>
