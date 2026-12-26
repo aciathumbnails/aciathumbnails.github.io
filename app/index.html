@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acia's thumbnail tester</title>
+<meta name="description" content="See your YouTube thumbnail in between real videos before you post it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='5' width='30' height='22' rx='5' fill='%23f2f2f3' stroke='%23141415' stroke-width='2'/%3E%3Cpath d='M16 10.5l6 11H10z' fill='%23141415'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="web.css">
+</head>
+<body>
+
+<header class="top">
+  <h1><a href="../" title="Back to the website"><svg class="mark" viewBox="0 0 32 22" aria-hidden="true"><rect width="32" height="22" rx="5"/><path d="M16 5.5l6 11H10z"/></svg>Acia's thumbnail tester</a></h1>
+  <form id="searchForm" role="search">
+    <div class="field">
+      <i data-icon="search"></i>
+      <input id="query" type="search" placeholder="Search a YouTube topic" aria-label="Search a YouTube topic" autocomplete="off" maxlength="200" dir="auto">
+      <button type="button" id="mic" aria-label="Search by voice" title="Search by voice" data-icon="mic" hidden></button>
+    </div>
+    <button class="btn">Search</button>
+  </form>
+  <button class="btn" id="dice" title="Search a random topic"><i data-icon="dice"></i>Surprise me</button>
+  <div class="channel">
+    <button id="avatar" aria-label="Choose channel picture" title="Choose channel picture"></button>
+    <label>Your channel
+      <span class="write"><i data-icon="pencil"></i><input id="channelName" maxlength="60" placeholder="Channel name" dir="auto"></span>
+    </label>
+    <input type="file" id="avatarFile" accept="image/*" hidden>
+  </div>
+</header>
+
+<nav class="rail" aria-label="Views and settings">
+  <button class="tab" data-mode="home"><i data-icon="desktop"></i>Home</button>
+  <button class="tab" data-mode="search"><i data-icon="list"></i>Results</button>
+  <button class="tab" data-mode="side"><i data-icon="side"></i>Suggested</button>
+  <button class="tab" data-mode="phone"><i data-icon="phone"></i>Phone</button>
+  <button class="tab" id="sizes" title="Compare your thumbnails at the sizes viewers see"><i data-icon="sizes"></i>Sizes</button>
+  <span class="gap"></span>
+  <button class="tab option" id="outliers" role="switch" hidden title="Show how each video did next to its channel's usual views"><i data-icon="chart"></i>Outliers</button>
+  <button class="tab option" id="theme" title="Switch between dark and light"></button>
+  <button class="tab option" id="reset" title="Back to the starting view. Keeps your thumbnails."><i data-icon="reset"></i>Reset</button>
+  <a class="tab option" href="../privacy.html" target="_blank"><i data-icon="lock"></i>Privacy</a>
+</nav>
+
+<div class="stage">
+  <div class="screen" id="screen">
+    <p class="source">Videos from <a href="https://www.youtube.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f03" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12z"/></svg>YouTube</a>. Anything marked “Your preview” is yours, not a YouTube result.</p>
+    <div class="notice" id="notice" hidden></div>
+    <main id="main"></main>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</div>
+
+<section class="tray" id="tray" aria-label="Your thumbnails">
+  <div class="tray-actions">
+    <button class="add" id="add"><i data-icon="plus"></i>Add thumbnails</button>
+    <button class="btn" id="shuffle" title="Move your thumbnails to new random spots"><i data-icon="shuffle"></i>Shuffle</button>
+    <input type="file" id="files" accept="image/*" multiple hidden>
+  </div>
+  <p class="hint" id="addHint">Pick several at once, drop them anywhere in this window, or paste one. They'll show up in between the videos above.</p>
+  <div class="mounts" id="tiles"></div>
+  <button class="tray-toggle" id="trayToggle" aria-expanded="true"></button>
+
+  <div class="details" id="details" role="group" aria-label="Settings for the selected thumbnail" hidden>
+    <label>Views <input data-field="views" maxlength="12" placeholder="123K"></label>
+    <label>Posted <input data-field="age" maxlength="24" placeholder="1 hour ago"></label>
+    <label>Length <input data-field="length" maxlength="9" placeholder="14:57"></label>
+    <label>Spot in feed <input data-field="slot" type="number" min="1" max="200"></label>
+    <button id="similar" title="Search this thumbnail's title and put the closest-looking videos first">Find similar thumbnails</button>
+  </div>
+</section>
+
+<div class="drop" id="drop" hidden><p>Drop to add your thumbnails</p></div>
+
+<dialog id="welcome" aria-labelledby="welcomeTitle">
+  <form method="dialog">
+    <h2 id="welcomeTitle">Before you start</h2>
+    <p>Your thumbnails stay in this browser. Only the topics you search for are sent out, to find videos on YouTube.</p>
+    <p>By pressing Start, you agree to the <a href="../privacy.html" target="_blank">privacy and terms page</a> and to <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube's Terms of Service</a>.</p>
+    <button value="agree" autofocus>Start</button>
+  </form>
+</dialog>
+
+<script src="web.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
